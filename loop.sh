@@ -5,7 +5,7 @@
 
 set -e
 
-MODE="${1:-build}"
+MODE="build"
 MAX_ITERATIONS=0
 PUSH_AFTER_COMMIT=false
 ITERATION=0
@@ -80,12 +80,11 @@ while true; do
     # Using opus model for best reasoning
     # --dangerously-skip-permissions for uninterrupted autonomy
     # -p to read prompt from stdin
-    cat "$PROMPT_FILE" | claude \
+    EXIT_CODE=0
+    claude \
         --model opus \
         --dangerously-skip-permissions \
-        -p
-
-    EXIT_CODE=$?
+        -p < "$PROMPT_FILE" || EXIT_CODE=$?
 
     if [[ $EXIT_CODE -ne 0 ]]; then
         echo ""
